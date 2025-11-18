@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title> relax clinc — علاج طبيعي واستشارات</title>
+  <meta name="description" content="عيادة الشفاء للعلاج الطبيعي — استشارات علاج طبيعي، جلسات علاجية مهنية، متابعة فردية وخطط علاج مخصصة." />
+  <style>
+    /* بسيط، نظيف، متجاوب */
+    :root{--accent:#0b7d63;--muted:#6b7280;--bg:#f7f9fb}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Arabic',sans-serif;background:var(--bg);color:#111;margin:0;line-height:1.5}
+    header{background:#fff;border-bottom:1px solid #e6e9ee}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .topbar{display:flex;gap:16px;align-items:center;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:10px}
+    .logo .mark{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#04866a);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    nav a{margin-left:16px;color:var(--muted);text-decoration:none}
+    .hero{display:grid;grid-template-columns:1fr;gap:24px;padding:36px 0;align-items:center}
+    .hero .title{font-size:28px;font-weight:700;color:#052024}
+    .hero p{color:var(--muted);margin:12px 0}
+    .btn{display:inline-block;padding:10px 16px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none}
+    .grid-2{display:grid;grid-template-columns:1fr 380px;gap:24px}
+    .card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(12,15,20,0.04)}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .service{padding:16px;border-radius:10px;border:1px solid #eef2f3}
+    footer{padding:28px 0;margin-top:28px;color:var(--muted)}
+    .team{display:flex;gap:12px;flex-wrap:wrap}
+    .avatar{width:72px;height:72px;border-radius:10px;background:#eaf3f0;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+    form label{display:block;margin-bottom:6px;font-weight:600}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eaee}
+    textarea{min-height:110px}
+    .muted{color:var(--muted);font-size:14px}
+    .mt{margin-top:12px}
+    @media (max-width:900px){.grid-2{grid-template-columns:1fr} .services{grid-template-columns:1fr 1fr}}
+    @media (max-width:600px){.services{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <div class="logo">
+        <div class="mark">ع</div>
+        <div>
+          <div style="font-weight:700">relax clinc</div>
+          <div class="muted" style="font-size:13px">علاج طبيعي واستشارات</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#services">الخدمات</a>
+        <a href="#booking">حجز استشارة</a>
+        <a href="#team">الفريق</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="grid-2">
+        <div>
+          <h1 class="title">استشارات وعلاج طبيعي مخصص لعودتك لحياتك النشطة</h1>
+          <p>جلسات علاج طبيعي فردية ومتابعة عن قرب — برامج لإعادة التأهيل بعد الإصابات، ألم الظهر، آلام المفاصل، العلاج اليدوي، وبرامج تقوية وظيفية.</p>
+          <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+            <a class="btn" href="#booking">احجز استشارتك الآن</a>
+            <a style="text-decoration:none;color:var(--muted)" href="#contact">موقعنا ورقم الهاتف</a>
+          </div>
+          <div class="mt muted">ساعات العمل: االسبت- الخميس، 10:00 صباحًا — 10:00 مساءً</div>
+        </div>
+        <aside class="card">
+          <h3 style="margin-top:0">حجز سريع — استشارة أولية مجانية</h3>
+          <form id="bookingForm">
+            <label for="name">الاسم الكامل</label>
+            <input id="name" name="name" required />
+            <label for="phone" class="mt">رقم الجوال</label>
+            <input id="phone" name="phone" inputmode="tel" required />
+            <label for="service" class="mt">نوع الخدمة</label>
+            <select id="service" name="service">
+              <option>استشارة أولية</option>
+              <option>جلسة علاج طبيعي</option>
+              <option>إعادة تأهيل بعد عملية</option>
+              <option>خطة تمارين منزلية</option>
+            </select>
+            <label for="date" class="mt">تاريخ مفضل</label>
+            <input id="date" name="date" type="date" />
+            <label for="notes" class="mt">ملاحظات (أعراض/تاريخ طبي)</label>
+            <textarea id="notes" name="notes"></textarea>
+            <div style="display:flex;gap:8px;margin-top:12px;align-items:center">
+              <button type="submit" class="btn">إرسال الطلب</button>
+              <div id="status" class="muted"></div>
+            </div>
+          </form>
+          <small class="muted">ملاحظة: هذا النموذج يحتاج ربط بخدمة بريدية أو تقويم لحفظ الحجز. انظر تعليمات المبرمج أسفل الصفحة.</small>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services" class="mt">
+      <h2>خدماتنا</h2>
+      <div class="services mt">
+        <div class="service card">
+          <h4>علاج ألم الظهر</h4>
+          <p class="muted">تقييم مفصل، علاج يدوي وتقنيات تمارين للحد من الألم وتحسين المرونة.</p>
+        </div>
+        <div class="service card">
+          <h4>إعادة تأهيل بعد الجراحة</h4>
+          <p class="muted">برنامج تدريجي لاسترجاع الحركة والقوة بعد العمليات.</p>
+        </div>
+        <div class="service card">
+          <h4>علاج الإصابات الرياضية</h4>
+          <p class="muted">خطة مخصّصة للرياضيين للعودة الآمنة للملاعب.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="team" class="mt">
+      <h2>الفريق</h2>
+      <div class="card team mt">
+        <div style="flex:1;min-width:220px">
+          <div class="avatar">د.م</div>
+          <div style="font-weight:700;margin-top:8px">د. اسلام فضل</div>
+          <div class="muted">أخصائي علاج طبيعي — إعادة تأهيل</div>
+        </div>
+        <div style="flex:1;min-width:220px">
+          <div class="avatar">أ.ف</div>
+          <div style="font-weight:700;margin-top:8px">د. اسامة حمدي</div>
+          <div class="muted">أخصائي تقويم العظام الوظيفي</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="mt">
+      <h2>آراء المرضى</h2>
+      <div class="card mt">
+        <p>"الشكر لفريق العيادة — تحسنت حالتي بعد 6 جلسات" — سارة</p>
+      </div>
+    </section>
+
+    <section id="contact" class="mt">
+      <h2>تواصل معنا</h2>
+      <div class="grid-2 mt">
+        <div class="card">
+          <p class="muted">العنوان: شارع الصحة، عمارة 12، الدور الأول</p>
+          <p class="muted">هاتف: +20 1X XXX XXXX</p>
+          <p class="muted">البريد الإلكتروني: info@clinic.example</p>
+          <div class="mt">
+            <strong>ملاحظة حول الخصوصية:</strong>
+            <p class="muted">نحترم خصوصيتك. أي معلومات صحية يتم مشاركتها عبر النموذج ستستخدم فقط لغرض التشخيص والمتابعة، ويجب أن تُخزن وفق سياسات حماية البيانات المحلية.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h4>أرسل رسالة</h4>
+          <form id="contactForm">
+            <label for="cname">الاسم</label>
+            <input id="cname" required />
+            <label for="cphone" class="mt">الجوال</label>
+            <input id="cphone" inputmode="tel" />
+            <label for="cmessage" class="mt">الرسالة</label>
+            <textarea id="cmessage" required></textarea>
+            <div style="margin-top:12px">
+              <button class="btn" type="submit">أرسل</button>
+              <span id="cstatus" class="muted" style="margin-left:8px"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt">
+      <div class="container" style="padding:0">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+          <div class="muted">© "Relax Clinc" — جميع الحقوق محفوظة</div>
+          <div class="muted">صُمم بواسطة: فريق العيادة</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // التعامل مع نموذج الحجز (محاكاة إرسال)
+    document.getElementById('bookingForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      const date = document.getElementById('date').value;
+      const notes = document.getElementById('notes').value.trim();
+      const status = document.getElementById('status');
+      if(!name || !phone){ status.textContent = 'يرجى إدخال الاسم ورقم الجوال.'; return; }
+      // محاكاة إرسال: عرض ملخص وحفظ محلي
+      const booking = {name,phone,service,date,notes,created:new Date().toISOString()};
+      // حفظ محلي (للمطور: استبدل هذا بربط API إلى البريد أو تقويم)
+      const bookings = JSON.parse(localStorage.getItem('bookings')||'[]');
+      bookings.push(booking);
+      localStorage.setItem('bookings', JSON.stringify(bookings));
+      status.textContent = 'تم إرسال طلب الحجز. سنتصل بك لتأكيد الموعد.';
+      this.reset();
+    });
+
+    // نموذج تواصل
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const message = document.getElementById('cmessage').value.trim();
+      const cstatus = document.getElementById('cstatus');
+      if(!name || !message){ cstatus.textContent = 'الرجاء إكمال الحقول المطلوبة.'; return; }
+      // حفظ محلي كنسخة احتياطية
+      const messages = JSON.parse(localStorage.getItem('messages')||'[]');
+      messages.push({name,phone:document.getElementById('cphone').value.trim(),message,created:new Date().toISOString()});
+      localStorage.setItem('messages', JSON.stringify(messages));
+      cstatus.textContent = 'تم إرسال الرسالة. سنعيد التواصل قريبًا.';
+      this.reset();
+    });
+
+    /* تعليمات للمطور: لتمكين الحجز الفعلي
+       - ربط النموذج بخدمة مثل Formspree, Getform أو إنشاء API بسيط يرسل البريد الإلكتروني
+       - أو ربط Calendly / Microsoft Bookings / Google Calendar عبر واجهة API أو iframe
+       - تأمين البيانات الحساسة وتخزينها بما يتوافق مع قوانين حماية البيانات
+    */
+  </script>
+</body>
+</html>
